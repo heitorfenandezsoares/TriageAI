@@ -5,7 +5,7 @@ import LayoutAuth from '../componentes/LayoutAuth'
 import ListaRequisitos from '../componentes/ListaRequisitos'
 import { Olho, OlhoRiscado } from '../componentes/icones'
 import { avaliarSenha, senhaValida } from '../auth/senha'
-import { redefinirSenha } from '../auth/servicoAuth'
+import { ErroAuth, redefinirSenha } from '../auth/servicoAuth'
 
 export default function RedefinirSenha({ modo }: { modo: Modo }) {
   const { t } = useIdioma()
@@ -17,6 +17,8 @@ export default function RedefinirSenha({ modo }: { modo: Modo }) {
   const [erro, setErro] = useState<string | null>(null)
   const [carregando, setCarregando] = useState(false)
   const [feito, setFeito] = useState(false)
+  const token = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('token') ?? ''
+  const [linkInvalido, setLinkInvalido] = useState(!token)
 
   const req = avaliarSenha(senha, conf)
 
@@ -26,10 +28,11 @@ export default function RedefinirSenha({ modo }: { modo: Modo }) {
     setErro(null)
     setCarregando(true)
     try {
-      await redefinirSenha(senha)
+      await redefinirSenha(token, senha)
       setFeito(true)
-    } catch {
-      setErro(d.erro)
+    } catch (e) {
+      if (e instanceof ErroAuth && e.message === 'link') setLinkInvalido(true)
+      else setErro(d.erro)
     } finally {
       setCarregando(false)
     }
@@ -38,7 +41,14 @@ export default function RedefinirSenha({ modo }: { modo: Modo }) {
   return (
     <LayoutAuth modo={modo} eyebrow={d.eyebrow} titulo={d.titulo} sub={d.sub} aviso={l[modo].aviso}
       voltar={{ href: `#/login/${modo}`, texto: t.recuperar.voltar }}>
-      {feito ? (
+      {linkInvalido ? (
+        <div className="lg-card" role="alert">
+          <div>
+            <h2 className="lg-card-titulo">{d.linkInvalido}</h2>
+          </div>
+          <a className="lg-entrar" href={`#/recuperar-senha/${modo}`}>{d.pedirOutro}</a>
+        </div>
+      ) : feito ? (
         <div className="lg-card" role="status">
           <div>
             <h2 className="lg-card-titulo">{d.sucessoTitulo}</h2>

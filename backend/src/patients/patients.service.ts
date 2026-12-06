@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Patient } from './patient.entity.js';
 import { PreTriage } from './pre-triage.entity.js';
+import { validarIdadePeso } from './clinical-limits.js';
 
 @Injectable()
 export class PatientsService {
@@ -15,6 +16,7 @@ export class PatientsService {
 
   // --- FILA DE ATENDIMENTO ---
   async create(createPatientDto: Partial<Patient>) {
+    validarIdadePeso({ idade: createPatientDto.idade });
     const patient = this.patientRepo.create({
       espera: 0,
       risco: 0.1,
@@ -34,6 +36,7 @@ export class PatientsService {
   }
 
   async update(id: number, updatePatientDto: Partial<Patient>) {
+    validarIdadePeso({ idade: updatePatientDto.idade });
     await this.patientRepo.update(id, updatePatientDto);
     return this.findOne(id);
   }
@@ -78,6 +81,7 @@ export class PatientsService {
 
   // --- ARMAZENAMENTO DE PRÉ-TRIAGEM ---
   async createPreTriage(dto: Partial<PreTriage>) {
+    validarIdadePeso({ idade: dto.idade, peso: dto.peso });
     const preTriage = this.preTriageRepo.create({
       ...dto,
       status: dto.status || 'pendente',

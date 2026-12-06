@@ -1,3 +1,5 @@
+import { IDADE_MAX, validarPeso } from './validacaoClinica'
+
 export type PassoId =
   | 'queixa'
   | 'inicio'
@@ -179,7 +181,7 @@ export function analisarTextoLivre(texto: string): ExtracaoNLU {
   const matchIdadeExplicita = norm.match(/\b(?:tenho|idade|com)?\s*(\d{1,3})\s*(?:anos?|a\.?)\b/i)
   if (matchIdadeExplicita) {
     const n = parseInt(matchIdadeExplicita[1], 10)
-    if (n >= 0 && n <= 122) {
+    if (n >= 0 && n <= IDADE_MAX) {
       resultado.idadeExtraida = `${n} anos`
     }
   }
@@ -187,7 +189,9 @@ export function analisarTextoLivre(texto: string): ExtracaoNLU {
   // 2. Extração de Peso (ex: "72kg", "peso 80 quilos", "72.5 kg")
   const matchPeso = norm.match(/\b(?:peso|pesando)?\s*(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:kg|quilos?|kilos?)\b/i)
   if (matchPeso) {
-    resultado.pesoExtraido = `${matchPeso[1].replace(',', '.')} kg`
+    // Só aceita peso dentro dos limites; fora deles o chat pergunta de novo
+    const peso = validarPeso(matchPeso[1])
+    if (peso.ok) resultado.pesoExtraido = peso.texto
   }
 
   // 3. Extração de Escala de Dor (ex: "dor 8", "nota 9")

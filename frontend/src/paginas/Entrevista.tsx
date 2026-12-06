@@ -3,6 +3,7 @@ import CabecalhoPublico from '../componentes/CabecalhoPublico'
 import SalaVideoTriagem, { extrairCodigoSala } from '../componentes/SalaVideoTriagem'
 import { useAuth } from '../auth/AuthContext'
 import { idPaciente, salvarPreTriagem } from '../dados/paciente'
+import { validarIdade, validarPeso } from '../dados/validacaoClinica'
 import {
   PERGUNTAS_PADRAO,
   CATALOGO_SINTOMAS,
@@ -196,8 +197,16 @@ export default function Entrevista({ embutido = false, aoConcluir }: EntrevistaP
     const nlu = analisarTextoLivre(valor)
 
     setTimeout(() => {
+      // Valor fora do limite (ex.: "1000 anos", "400 kg"): avisa e repete a pergunta, sem avançar
+      const recusar = (mensagem: string) => {
+        setMensagens((prev) => [...prev, { id: `bot-valida-${Date.now()}`, autor: 'bot', texto: `⚠️ ${mensagem}` }])
+        setEsperando(false)
+      }
+
       if (etapa === 'idade') {
-        const idadeFinal = nlu.idadeExtraida || (/\d+/.test(valor) ? `${valor.replace(/\D/g, '')} anos` : valor)
+        const vIdade = validarIdade(nlu.idadeExtraida ?? valor)
+        if (!vIdade.ok) return recusar(vIdade.mensagem)
+        const idadeFinal = vIdade.texto
         setIdade(idadeFinal)
 
         // Se o paciente já informou peso E sintomas na mesma frase!
@@ -251,7 +260,9 @@ export default function Entrevista({ embutido = false, aoConcluir }: EntrevistaP
         setEtapa('peso')
         setEsperando(false)
       } else if (etapa === 'peso') {
-        const pesoFinal = nlu.pesoExtraido || (/\d+/.test(valor) && !valor.toLowerCase().includes('kg') ? `${valor} kg` : valor)
+        const vPeso = validarPeso(nlu.pesoExtraido ?? valor)
+        if (!vPeso.ok) return recusar(vPeso.mensagem)
+        const pesoFinal = vPeso.texto
         setPeso(pesoFinal)
 
         // Se já tínhamos sintomas capturados antes via NLU, pula direto para detalhes!

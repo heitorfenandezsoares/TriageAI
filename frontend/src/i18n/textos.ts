@@ -88,11 +88,12 @@ export interface Textos {
   }
   recuperar: {
     eyebrow: string; titulo: string; sub: string; voltar: string; enviar: string
-    enviadoTitulo: string; enviado: string; simular: string; erro: string
+    enviadoTitulo: string; enviado: string; erro: string
   }
   redefinir: {
     eyebrow: string; titulo: string; sub: string; nova: string; confirmar: string; salvar: string
     sucessoTitulo: string; sucessoTexto: string; irLogin: string; erro: string
+    linkInvalido: string; pedirOutro: string
   }
   painel: {
     titulo: string; chegada: string; urgencia: string; simular: string; reiniciar: string
@@ -196,11 +197,12 @@ export const textos: Record<Idioma, Textos> = {
     recuperar: {
       eyebrow: 'Recuperar acesso', titulo: 'Esqueceu sua senha?', sub: 'Informe seus dados e enviaremos as instruções para criar uma nova senha.', voltar: 'Voltar ao login',
       enviar: 'Enviar instruções', enviadoTitulo: 'Confira seu contato', enviado: 'Se existir uma conta com esses dados, enviamos as instruções para o contato cadastrado.',
-      simular: 'Simular abertura do link recebido', erro: 'Não foi possível enviar. Tente novamente.',
+      erro: 'Não foi possível enviar. Tente novamente.',
     },
     redefinir: {
       eyebrow: 'Nova senha', titulo: 'Crie uma nova senha', sub: 'Escolha uma senha nova para voltar a acessar sua conta.', nova: 'Nova senha', confirmar: 'Confirmar nova senha',
       salvar: 'Salvar nova senha', sucessoTitulo: 'Senha atualizada', sucessoTexto: 'Entre com a sua nova senha.', irLogin: 'Ir para o login', erro: 'Não foi possível atualizar a senha. Tente novamente.',
+      linkInvalido: 'Este link é inválido ou expirou. Peça um novo link para criar a senha.', pedirOutro: 'Pedir novo link',
     },
     sobrePagina: {
       eyebrow: 'Sobre nós', titulo: 'Triagem mais rápida, decisão sempre humana',
@@ -354,11 +356,12 @@ export const textos: Record<Idioma, Textos> = {
     recuperar: {
       eyebrow: 'Recover access', titulo: 'Forgot your password?', sub: 'Enter your details and we will send instructions to create a new password.', voltar: 'Back to sign in',
       enviar: 'Send instructions', enviadoTitulo: 'Check your contact', enviado: 'If an account exists with these details, we sent the instructions to the registered contact.',
-      simular: 'Simulate opening the received link', erro: 'Could not send. Try again.',
+      erro: 'Could not send. Try again.',
     },
     redefinir: {
       eyebrow: 'New password', titulo: 'Create a new password', sub: 'Choose a new password to access your account again.', nova: 'New password', confirmar: 'Confirm new password',
       salvar: 'Save new password', sucessoTitulo: 'Password updated', sucessoTexto: 'Sign in with your new password.', irLogin: 'Go to sign in', erro: 'Could not update the password. Try again.',
+      linkInvalido: 'This link is invalid or has expired. Request a new link to create your password.', pedirOutro: 'Request new link',
     },
     sobrePagina: {
       eyebrow: 'About us', titulo: 'Faster triage, always a human decision',
@@ -512,11 +515,12 @@ export const textos: Record<Idioma, Textos> = {
     recuperar: {
       eyebrow: 'Recuperar acceso', titulo: '¿Olvidó su contraseña?', sub: 'Ingrese sus datos y le enviaremos las instrucciones para crear una nueva contraseña.', voltar: 'Volver al inicio de sesión',
       enviar: 'Enviar instrucciones', enviadoTitulo: 'Revise su contacto', enviado: 'Si existe una cuenta con estos datos, enviamos las instrucciones al contacto registrado.',
-      simular: 'Simular la apertura del enlace recibido', erro: 'No fue posible enviar. Intente de nuevo.',
+      erro: 'No fue posible enviar. Intente de nuevo.',
     },
     redefinir: {
       eyebrow: 'Nueva contraseña', titulo: 'Cree una nueva contraseña', sub: 'Elija una nueva contraseña para volver a acceder a su cuenta.', nova: 'Nueva contraseña', confirmar: 'Confirmar nueva contraseña',
       salvar: 'Guardar nueva contraseña', sucessoTitulo: 'Contraseña actualizada', sucessoTexto: 'Ingrese con su nueva contraseña.', irLogin: 'Ir al inicio de sesión', erro: 'No fue posible actualizar la contraseña. Intente de nuevo.',
+      linkInvalido: 'Este enlace no es válido o ha caducado. Solicite un nuevo enlace para crear su contraseña.', pedirOutro: 'Solicitar nuevo enlace',
     },
     sobrePagina: {
       eyebrow: 'Sobre nosotros', titulo: 'Triaje más rápido, decisión siempre humana',

@@ -9,4 +9,9 @@ export declare class UsersService {
     create(userDto: Partial<User>): Promise<User>;
     findOneProfessional(email: string): Promise<UserProfessional | null>;
     createProfessional(profDto: Partial<UserProfessional>): Promise<UserProfessional>;
+    findAccountByEmail(email: string): Promise<{
+        tipo: 'paciente' | 'profissional';
+        email: string;
+    } | null>;
+    updatePassword(tipo: 'paciente' | 'profissional', email: string, senhaHash: string): Promise<boolean>;
 }

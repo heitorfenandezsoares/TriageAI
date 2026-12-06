@@ -3,7 +3,6 @@ import { useIdioma } from '../i18n/idioma'
 import type { Modo } from '../i18n/textos'
 import LayoutAuth from '../componentes/LayoutAuth'
 import { solicitarRecuperacao } from '../auth/servicoAuth'
-import { navegar } from '../rotas/rota'
 
 export default function RecuperarSenha({ modo }: { modo: Modo }) {
   const { t } = useIdioma()
@@ -37,12 +36,6 @@ export default function RecuperarSenha({ modo }: { modo: Modo }) {
             <h2 className="lg-card-titulo">{r.enviadoTitulo}</h2>
             <p className="lg-card-sub">{r.enviado}</p>
           </div>
-
-          {import.meta.env.DEV && (
-            <button type="button" className="lg-entrar" onClick={() => navegar(`/redefinir-senha/${modo}`)}>
-              {r.simular}
-            </button>
-          )}
         </div>
       ) : (
         <form className="lg-card" onSubmit={enviar}>

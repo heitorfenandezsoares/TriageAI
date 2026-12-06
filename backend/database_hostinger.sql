@@ -68,6 +68,20 @@ CREATE TABLE IF NOT EXISTS `tele_rooms` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- Recuperação de senha: guarda só o hash do token enviado por e-mail (válido 1h, uso único)
+CREATE TABLE IF NOT EXISTS `password_resets` (
+  `id` CHAR(36) NOT NULL,
+  `email` VARCHAR(254) NOT NULL,
+  `tipo` VARCHAR(20) NOT NULL,             -- paciente | profissional
+  `tokenHash` CHAR(64) NOT NULL,
+  `expiraEm` DATETIME NOT NULL,
+  `usadoEm` DATETIME NULL,
+  `criadoEm` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_password_resets_token` (`tokenHash`),
+  KEY `idx_password_resets_email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 
 -- ==============================================================================
 -- CARGA INICIAL DE DADOS (SEEDS)

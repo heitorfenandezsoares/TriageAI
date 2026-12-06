@@ -1,0 +1,634 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 6206 >>
+stream
+0.06 0.09 0.16 rg
+40 750 515.28 54 re f
+BT
+/F2 14.5 Tf
+1 1 1 rg
+54 779 Td
+(ROTEIRO DE APRESENTA\307\303O DE TCC \227 TRIAGEAI) Tj
+ET
+BT
+/F1 9.2 Tf
+0.58 0.77 0.99 rg
+54 763 Td
+(Guia Objetivo \(5 Minutos\) \225 Slide 1: Arquitetura e Engenharia | Slide 2: Hospedagem na Hostinger) Tj
+ET
+1.0 0.98 0.92 rg
+40 694.6 515.28 45.400000000000006 re f
+0.85 0.47 0.02 rg
+40 694.6 3 45.400000000000006 re f
+BT
+/F3 8.9 Tf
+0.47 0.21 0.06 rg
+50 728 Td
+(Dica de Confian\347a: Siga a ordem visual dos slides \(no Slide 1, da esquerda para a direita;) Tj
+ET
+BT
+/F3 8.9 Tf
+0.47 0.21 0.06 rg
+50 716.2 Td
+(no Slide 2, dos itens 1 a 4\). O texto abaixo foi escrito em linguagem natural para falar) Tj
+ET
+BT
+/F3 8.9 Tf
+0.47 0.21 0.06 rg
+50 704.4000000000001 Td
+(com tranquilidade.) Tj
+ET
+0.15 0.39 0.92 rg
+40 669.6 4 18 re f
+BT
+/F2 11.8 Tf
+0.06 0.09 0.16 rg
+50 673.6 Td
+(SLIDE 1: Arquitetura e Engenharia \(4 pe\347as, 3 implementadas\)) Tj
+ET
+0.91 0.95 1.0 rg
+457.28 669.6 98 17 re f
+BT
+/F2 8.6 Tf
+0.12 0.25 0.69 rg
+465.28 674.1 Td
+(Tempo: ~2m 30s) Tj
+ET
+BT
+/F2 9.8 Tf
+0.12 0.25 0.69 rg
+40 654.6 Td
+(1. O que falar no Slide 1 \(Fala Pronta e Natural\):) Tj
+ET
+0.96 0.97 0.99 rg
+40 238.60000000000002 515.28 410 re f
+0.02 0.59 0.41 rg
+40 238.60000000000002 3.5 410 re f
+BT
+/F2 8.8 Tf
+0.02 0.47 0.34 rg
+51 635.6 Td
+(TEXTO PARA FALAR NO SLIDE 1 \(Siga os 4 blocos e os 3 pontos abaixo\)) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 622.6 Td
+("Passando agora para a arquitetura e engenharia do TriageAI, n\363s organizamos o projeto em) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 610.6 Td
+(quatro pe\347as principais, das quais tr\352s foram implementadas e uma ficou definida em n\355vel) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 598.6 Td
+(de projeto arquitetural.") Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 581.6 Td
+("Olhando da esquerda para a direita: a primeira pe\347a \351 a nossa Interface web, constru\355da) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 569.6 Td
+(com React 19 e TypeScript. O uso do TypeScript garante tipagem forte em todo o c\363digo,) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 557.6 Td
+(evitando erros no preenchimento de dados cl\355nicos e nas rotas.") Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 540.6 Td
+("A segunda pe\347a \351 a nossa API de Back-end, desenvolvida em NestJS com banco de dados) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 528.6 Td
+(relacional MySQL. Nela implementamos toda a persist\352ncia de usu\341rios, pr\351-triagens, fila e) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 516.6 Td
+(leitos, al\351m da seguran\347a com senhas criptografadas em bcrypt e autentica\347\343o por token) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 504.6 Td
+(JWT.") Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 487.6 Td
+("A terceira pe\347a \351 o Servi\347o de IA, estruturado com o modelo preditivo XGBoost e a t\351cnica) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 475.6 Td
+(SHAP para explicar os fatores de maior peso em cada classifica\347\343o.") Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 458.6 Td
+("E a quarta pe\347a, em linha tracejada, \351 a camada de Interoperabilidade no padr\343o) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 446.6 Td
+(internacional HL7 FHIR R4, que deixamos modelada no projeto para futura integra\347\343o com) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 434.6 Td
+(prontu\341rios eletr\364nicos hospitalares.") Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 417.6 Td
+("Logo abaixo, destacamos tr\352s princ\355pios fundamentais do nosso c\363digo: primeiro, regras) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 405.6 Td
+(cl\355nicas determin\355sticas e test\341veis \227 toda a l\363gica do Protocolo de Manchester, os) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 393.6 Td
+(tempos-alvo de espera e a ordena\347\343o da fila s\343o fun\347\365es puras verificadas por testes) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 381.6 Td
+(automatizados. Segundo, o menor privil\351gio por perfil, onde paciente, recep\347\343o, enfermeiro) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 369.6 Td
+(e gestor s\363 acessam os m\363dulos da sua fun\347\343o, respeitando a LGPD. E terceiro, a sugest\343o) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 357.6 Td
+(da IA e a decis\343o humana s\343o entidades separadas: o sistema apenas apoia, mas a decis\343o) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 345.6 Td
+(final \351 sempre do profissional de sa\372de, com justificativa obrigat\363ria caso ele altere a) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 333.6 Td
+(classifica\347\343o.") Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 316.6 Td
+("Por fim, no rodap\351, todo o ciclo seguiu entregas \341geis com Scrum, organiza\347\343o de branches) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 304.6 Td
+(com GitFlow, desenvolvimento guiado por testes \(TDD\) e integra\347\343o e entrega cont\355nuas) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 292.6 Td
+(\(CI/CD\).") Tj
+ET
+BT
+/F2 9.8 Tf
+0.12 0.25 0.69 rg
+40 222.60000000000002 Td
+(2. Cola R\341pida do Slide 1 \(Palavras-chave para bater o olho\):) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 207.10000000000002 Td
+(\225 Interface \(React 19 + TypeScript\): Telas do paciente e pain\351is profissionais com tipagem) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 195.50000000000003 Td
+(   est\341tica forte.) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 181.70000000000005 Td
+(\225 API \(NestJS + MySQL + JWT + bcrypt\): Back-end relacional seguro, com hash de senha) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 170.10000000000005 Td
+(   irrevers\355vel e sess\343o autenticada.) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 156.30000000000007 Td
+(\225 Servi\347o de IA \(XGBoost + SHAP\) e FHIR R4: Classifica\347\343o explic\341vel por fatores de risco e) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 144.70000000000007 Td
+(   padr\343o FHIR projetado para interoperabilidade.) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 130.9000000000001 Td
+(\225 3 Pilares de Engenharia: Regras cl\355nicas determin\355sticas testadas no c\363digo + acesso) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 119.3000000000001 Td
+(   restrito por perfil \(RBAC\) + decis\343o final humana separada da sugest\343o.) Tj
+ET
+BT
+/F1 8.2 Tf
+0.5 0.55 0.62 rg
+40 22 Td
+(TriageAI \227 Roteiro de Apresenta\347\343o de TCC \(5 Minutos\)  |  P\341gina 1 de 2) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 6602 >>
+stream
+0.15 0.39 0.92 rg
+40 779 4 18 re f
+BT
+/F2 11.8 Tf
+0.06 0.09 0.16 rg
+50 783 Td
+(SLIDE 2: Hospedagem e Publica\347\343o \(TriageAI na Hostinger\)) Tj
+ET
+0.91 0.95 1.0 rg
+457.28 779 98 17 re f
+BT
+/F2 8.6 Tf
+0.12 0.25 0.69 rg
+465.28 783.5 Td
+(Tempo: ~2m 30s) Tj
+ET
+BT
+/F2 9.8 Tf
+0.12 0.25 0.69 rg
+40 764 Td
+(1. O que falar no Slide 2 \(Fala Pronta seguindo os pontos 1, 2, 3 e 4\):) Tj
+ET
+0.96 0.97 0.99 rg
+40 444 515.28 314 re f
+0.02 0.59 0.41 rg
+40 444 3.5 314 re f
+BT
+/F2 8.8 Tf
+0.02 0.47 0.34 rg
+51 745 Td
+(TEXTO PARA FALAR NO SLIDE 2 \(Siga a numera\347\343o de 1 a 4 do slide\)) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 732 Td
+("Para que o TriageAI n\343o ficasse restrito apenas a testes locais em m\341quina de) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 720 Td
+(desenvolvimento, n\363s realizamos a publica\347\343o completa do sistema em ambiente real de) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 708 Td
+(produ\347\343o na nuvem, utilizando a plataforma da Hostinger.") Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 691 Td
+("Seguindo os quatro pontos do slide: no item 1, registramos o dom\355nio oficial triageia.com) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 679 Td
+(no dia 30 de outubro de 2026 e estruturamos a arquitetura de endere\347os separando o dom\355nio) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 667 Td
+(principal para a API de back-end e o subdom\355nio app.triageia.com para a interface web dos) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 655 Td
+(pacientes e profissionais.") Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 638 Td
+("No item 2, contratamos e configuramos o plano Premium Web Hosting da Hostinger, que) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 626 Td
+(disponibiliza 20 gigabytes de armazenamento SSD, suporte para at\351 3 aplica\347\365es simult\342neas) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 614 Td
+(e o servidor de banco de dados MySQL em produ\347\343o, utilizando atualmente apenas 0,34 GB de) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 602 Td
+(disco com baix\355ssimo consumo de CPU e mem\363ria.") Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 585 Td
+("No item 3, implementamos a entrega cont\355nua: conectamos o painel da Hostinger diretamente) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 573 Td
+(ao nosso reposit\363rio oficial no GitHub. Assim, toda atualiza\347\343o aprovada na branch) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 561 Td
+(principal aciona a implanta\347\343o autom\341tica, mantendo o ambiente publicado sempre) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 549 Td
+(sincronizado com o c\363digo validado.") Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 532 Td
+("E no item 4, garantimos a seguran\347a e o desempenho da opera\347\343o: o ambiente conta com) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 520 Td
+(certificado SSL ativo para tr\341fego criptografado em HTTPS, rede de distribui\347\343o CDN,) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 508 Td
+(varredura ativa contra malware, backups semanais automatizados do banco de dados e atingiu) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 496 Td
+(nota m\341xima \227 100 em desempenho no computador \227 como mostra o painel de controle \340) Tj
+ET
+BT
+/F1 9.3 Tf
+0.12 0.16 0.23 rg
+51 484 Td
+(direita.") Tj
+ET
+BT
+/F2 9.8 Tf
+0.12 0.25 0.69 rg
+40 428 Td
+(2. Cola R\341pida do Slide 2 \(Palavras-chave para bater o olho\):) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 412.5 Td
+(\225 1. Dom\355nio e Subdom\355nio \(30/10/2026\): triageia.com \(focado na API NestJS\) e subdom\355nio) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 400.9 Td
+(   app.triageia.com \(focado na aplica\347\343o web React\).) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 387.09999999999997 Td
+(\225 2. Infraestrutura \(Premium Web Hosting\): 20 GB de disco \(usando apenas 0,34 GB\), banco MySQL) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 375.49999999999994 Td
+(   dedicado em nuvem e alta folga de recursos.) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 361.69999999999993 Td
+(\225 3. CI/CD com GitHub: Implanta\347\343o autom\341tica conectada ao reposit\363rio GitHub \227 deu push na) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 350.0999999999999 Td
+(   main, atualiza em produ\347\343o.) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 336.2999999999999 Td
+(\225 4. Seguran\347a e Nota 100: HTTPS/SSL ativo, CDN, prote\347\343o contra malware, backups semanais e) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 324.6999999999999 Td
+(   nota 100 de performance.) Tj
+ET
+0.15 0.39 0.92 rg
+40 301.39999999999986 4 18 re f
+BT
+/F2 11.8 Tf
+0.06 0.09 0.16 rg
+50 305.39999999999986 Td
+(B\324NUS: Respostas Seguras caso a Banca Pergunte) Tj
+ET
+0.91 0.95 1.0 rg
+457.28 301.39999999999986 98 17 re f
+BT
+/F2 8.6 Tf
+0.12 0.25 0.69 rg
+465.28 305.89999999999986 Td
+(Defesa TCC) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 284.89999999999986 Td
+(\225 1. "Como o front-end e o back-end conversam na Hostinger?": O front-end est\341 publicado no) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 273.29999999999984 Td
+(   subdom\355nio app.triageia.com e consome a API NestJS hospedada no dom\355nio principal) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 261.6999999999998 Td
+(   triageia.com via requisi\347\365es HTTPS protegidas por CORS e SSL, persistindo os dados no banco) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 250.0999999999998 Td
+(   MySQL da pr\363pria Hostinger.) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 236.2999999999998 Td
+(\225 2. "Por que a nota de desempenho chegou a 100 no computador?": Porque empacotamos o) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 224.69999999999982 Td
+(   front-end React 19 com o Vite gerando um bundle est\341tico enxuto \(cerca de 118 KB) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 213.09999999999982 Td
+(   comprimidos\), servido com cache otimizado e CDN ativa na Hostinger, o que tamb\351m se) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 201.49999999999983 Td
+(   confirmou nas medi\347\365es do Lighthouse documentadas no Cap\355tulo 7.) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 187.69999999999985 Td
+(\225 3. "Como funciona a implanta\347\343o autom\341tica com o GitHub?": A Hostinger mant\351m um webhook) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 176.09999999999985 Td
+(   conectado \340 branch principal \(main\) do nosso reposit\363rio TriageAI no GitHub. Quando) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 164.49999999999986 Td
+(   integramos uma nova vers\343o est\341vel seguindo o GitFlow, o servidor puxa o c\363digo atualizado e) Tj
+ET
+BT
+/F1 9.1 Tf
+0.15 0.20 0.28 rg
+45 152.89999999999986 Td
+(   publica sem indisponibilidade.) Tj
+ET
+BT
+/F1 8.2 Tf
+0.5 0.55 0.62 rg
+40 22 Td
+(TriageAI \227 Roteiro de Apresenta\347\343o de TCC \(5 Minutos\)  |  P\341gina 2 de 2) Tj
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000431 00000 n 
+0000000583 00000 n 
+0000006841 00000 n 
+0000006993 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+13647
+%%EOF

@@ -13,7 +13,7 @@ import RotaProtegida from './rotas/RotaProtegida'
 import { useRota } from './rotas/rota'
 import { PERFIS_PROFISSIONAIS, perfisComModulo } from './auth/permissoes'
 
-const modoDe = (rota: string): Modo => (rota.endsWith('profissional') ? 'profissional' : 'paciente')
+const modoDe = (rota: string): Modo => (rota.split('?')[0].endsWith('profissional') ? 'profissional' : 'paciente')
 
 export default function App() {
   const rota = useRota()

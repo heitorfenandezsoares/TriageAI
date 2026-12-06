@@ -30,4 +30,20 @@ export class UsersService {
     const prof = this.professionalsRepository.create(profDto);
     return this.professionalsRepository.save(prof as UserProfessional);
   }
+
+  /** Procura a conta pelo e-mail: profissionais primeiro, depois pacientes. */
+  async findAccountByEmail(email: string): Promise<{ tipo: 'paciente' | 'profissional'; email: string } | null> {
+    const prof = await this.findOneProfessional(email);
+    if (prof) return { tipo: 'profissional', email: prof.email };
+    const user = await this.findOne(email);
+    if (user) return { tipo: 'paciente', email: user.email };
+    return null;
+  }
+
+  /** Troca o hash da senha; devolve true se alguma linha foi alterada. */
+  async updatePassword(tipo: 'paciente' | 'profissional', email: string, senhaHash: string): Promise<boolean> {
+    const repo = tipo === 'profissional' ? this.professionalsRepository : this.usersRepository;
+    const res = await repo.update({ email }, { senhaHash });
+    return (res.affected ?? 0) > 0;
+  }
 }

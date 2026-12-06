@@ -2,15 +2,20 @@ import { Logger, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { randomBytes } from 'node:crypto';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
 import { AuthGuard } from './auth.guard.js';
 import { UsersModule } from '../users/users.module.js';
+import { PasswordReset } from './password-reset.entity.js';
+import { PasswordResetService } from './password-reset.service.js';
+import { MailService } from './mail.service.js';
 
 @Module({
   imports: [
     UsersModule,
+    TypeOrmModule.forFeature([PasswordReset]),
     JwtModule.registerAsync({
       global: true,
       inject: [ConfigService],
@@ -31,6 +36,6 @@ import { UsersModule } from '../users/users.module.js';
     }),
   ],
   controllers: [AuthController],
-  providers: [AuthService, { provide: APP_GUARD, useClass: AuthGuard }],
+  providers: [AuthService, PasswordResetService, MailService, { provide: APP_GUARD, useClass: AuthGuard }],
 })
 export class AuthModule {}

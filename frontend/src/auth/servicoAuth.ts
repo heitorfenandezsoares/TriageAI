@@ -70,13 +70,26 @@ export async function solicitarCodigo(contato: string): Promise<void> {
   if (!/^\S+@\S+\.\S+$/.test(contato.trim())) throw new ErroAuth('contato')
 }
 
-// Responde sempre igual, exista a conta ou não (evita revelar quem tem cadastro).
+// Responde sempre igual, exista a conta ou não (o backend não revela quem tem cadastro).
 export async function solicitarRecuperacao(id: string): Promise<void> {
-  await espera()
   if (!id.trim()) throw new ErroAuth('recuperacao')
+  try {
+    await apiFetch('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ id: id.trim() }) })
+  } catch (e) {
+    if (e instanceof ErroApi && e.status === 0) throw new ErroAuth('rede')
+    throw new ErroAuth('recuperacao')
+  }
 }
 
-export async function redefinirSenha(nova: string): Promise<void> {
-  await espera()
-  if (nova.length < 8) throw new ErroAuth('senha')
+// 'link' = token inválido, expirado ou já usado (400 do backend); 'senha' = senha fora da regra.
+export async function redefinirSenha(token: string, nova: string): Promise<void> {
+  try {
+    await apiFetch('/auth/reset-password', { method: 'POST', body: JSON.stringify({ token, senha: nova }) })
+  } catch (e) {
+    if (e instanceof ErroApi) {
+      if (e.status === 0) throw new ErroAuth('rede')
+      if (e.status === 400) throw new ErroAuth(/senha/i.test(e.message) ? 'senha' : 'link')
+    }
+    throw new ErroAuth('recuperacao')
+  }
 }

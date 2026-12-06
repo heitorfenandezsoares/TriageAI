@@ -36,6 +36,20 @@ let UsersService = class UsersService {
         const prof = this.professionalsRepository.create(profDto);
         return this.professionalsRepository.save(prof);
     }
+    async findAccountByEmail(email) {
+        const prof = await this.findOneProfessional(email);
+        if (prof)
+            return { tipo: 'profissional', email: prof.email };
+        const user = await this.findOne(email);
+        if (user)
+            return { tipo: 'paciente', email: user.email };
+        return null;
+    }
+    async updatePassword(tipo, email, senhaHash) {
+        const repo = tipo === 'profissional' ? this.professionalsRepository : this.usersRepository;
+        const res = await repo.update({ email }, { senhaHash });
+        return (res.affected ?? 0) > 0;
+    }
 };
 UsersService = __decorate([
     Injectable(),

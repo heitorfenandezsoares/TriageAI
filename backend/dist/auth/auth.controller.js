@@ -13,11 +13,14 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 import { Body, Controller, Post, HttpCode, HttpStatus, BadRequestException } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { Public } from './public.decorator.js';
+import { PasswordResetService, senhaAceitavel } from './password-reset.service.js';
 const texto = (v) => (typeof v === 'string' ? v : '');
 let AuthController = class AuthController {
     authService;
-    constructor(authService) {
+    passwordReset;
+    constructor(authService, passwordReset) {
         this.authService = authService;
+        this.passwordReset = passwordReset;
     }
     signIn(signInDto) {
         const email = texto(signInDto?.id) || texto(signInDto?.email);
@@ -34,10 +37,26 @@ let AuthController = class AuthController {
             throw new BadRequestException('Nome inválido.');
         if (!id || id.length > 254)
             throw new BadRequestException('E-mail/id inválido.');
-        if (senha.length < 8 || senha.length > 72 || !/[A-Za-zÀ-ÿ]/.test(senha) || !/\d/.test(senha)) {
+        if (!senhaAceitavel(senha)) {
             throw new BadRequestException('A senha precisa ter 8+ caracteres, com letra e número.');
         }
         return this.authService.register({ nome, id, senha });
+    }
+    forgotPassword(body) {
+        const id = texto(body?.id).trim();
+        if (!id || id.length > 254)
+            throw new BadRequestException('Informe o e-mail.');
+        return this.passwordReset
+            .solicitar(id)
+            .catch(() => undefined)
+            .then(() => ({ message: 'Se a conta existir, enviamos um link para o e-mail cadastrado.' }));
+    }
+    resetPassword(body) {
+        const token = texto(body?.token);
+        const senha = texto(body?.senha);
+        if (!token || token.length > 200)
+            throw new BadRequestException('Link inválido ou expirado.');
+        return this.passwordReset.redefinir(token, senha).then(() => ({ message: 'Senha atualizada com sucesso.' }));
     }
 };
 __decorate([
@@ -55,10 +74,27 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", void 0)
 ], AuthController.prototype, "register", null);
+__decorate([
+    HttpCode(HttpStatus.OK),
+    Post('forgot-password'),
+    __param(0, Body()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], AuthController.prototype, "forgotPassword", null);
+__decorate([
+    HttpCode(HttpStatus.OK),
+    Post('reset-password'),
+    __param(0, Body()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], AuthController.prototype, "resetPassword", null);
 AuthController = __decorate([
     Public(),
     Controller('auth'),
-    __metadata("design:paramtypes", [AuthService])
+    __metadata("design:paramtypes", [AuthService,
+        PasswordResetService])
 ], AuthController);
 export { AuthController };
 //# sourceMappingURL=auth.controller.js.map
